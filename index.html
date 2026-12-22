@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shanmukh Meka, materials engineering</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<title>Shanmukh Meka | Materials Engineering Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2e2b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Georgia' text-anchor='middle' fill='%23fff'%3ESM%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfbfa;--card:#fff;--ink:#2f2e2b;--mute:#73716b;--line:#e8e6e1;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#191918;--card:#212120;--ink:#ececea;--mute:#a19f99;--line:#343431;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191918;--card:#212120;--ink:#ececea;--mute:#a19f99;--line:#343431;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#191918;--card:#212120;--ink:#ececea;--mute:#a19f99;--line:#343431;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:1rem/1.65 "DM Sans",Helvetica,sans-serif}
 .wrap{max-width:44rem;margin:auto;padding:0 1.25rem}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -28,68 +30,122 @@ summary{cursor:pointer;padding:1.1rem 1.25rem;font-weight:600}
 details p{padding:0 1.25rem 1rem}
 details .tools{color:var(--mute);font-size:.9rem}
 footer{padding:3rem 0}
+.photo{width:10rem;height:10rem;border-radius:50%;object-fit:cover;margin-bottom:1.5rem;border:1px solid var(--line)}
+nav{justify-content:center;flex-wrap:wrap}
+nav a[aria-current]{color:var(--ink);text-decoration:underline}
+h3{font-size:1rem;margin-top:1.25rem}
+.js section{display:none}.js section.on{display:block}
+figure{margin:0 1.25rem 1.25rem}figure img{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}figcaption{color:var(--mute);font-size:.85rem;margin-top:.35rem}
+model-viewer{width:100%;height:20rem;background:#e9e8e4;border-radius:8px}
+#theme{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:0 .8rem;cursor:pointer}
 </style>
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="#projects">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-
-<header>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button id="theme" type="button">Light / dark</button></nav>
+<main>
+<section id="home"><header>
+<img class="photo" src="photo.jpg" alt="Shanmukh Meka" onerror="this.remove()">
 <h1>Shanmukh Meka</h1>
 <p>Materials engineering undergraduate at UC Irvine, focused on extreme-environment materials, characterization and microscopy.</p>
-<a class="btn main" href="#projects">See my work</a>
-<a class="btn" href="resume.pdf">Resume</a>
-</header>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="resume.pdf">Resume</a>
+</header></section>
 
-<main>
-<h2 id="projects">Experience</h2>
-<details open>
-<summary>Undergraduate Researcher and UROP Fellow, Dillon Group</summary>
+<section id="about"><h2>About me</h2>
+<p>I’m a Materials Science and Engineering student at UC Irvine (B.S. expected June 2029). I like understanding how materials hold up in extreme environments, using both microscopes and simulations. I also enjoy design and 3D work, which helps me build lab hardware and explain ideas visually.</p>
+<h3>Skills</h3>
+<p><b>Lab:</b> TEM and sample preparation, optical microscopy, electrodeposition, cyclic voltammetry, annealing.</p>
+<p><b>Computation:</b> DFT, Quantum ESPRESSO, NEB, ASE, VESTA, Python, MATLAB, Bash, SLURM, Java, JavaScript.</p>
+<p><b>Design:</b> Fusion 360, Onshape, Cinema 4D, Illustrator, Photoshop.</p>
+</section>
+
+<section id="experience"><h2>Experience</h2>
+<h3>Undergraduate Researcher and UROP Fellow, Dillon Group</h3>
 <p class="tools">UC Irvine, April 2026 to present</p>
-<p>Modeling precipitate–dislocation interactions for an Arrhenius-hazard yield strength model using climbing-image NEB and DFT on UCI’s HPC3 cluster. Awarded a UCI UROP Fellowship and grant.</p>
-<p>Designing custom CAD hardware upgrades for in-situ TEM, including single-tilt holder parts.</p>
-<p>Studying microstructural evolution in high-entropy zirconates, YSZ, Al₂O₃ and CeO₂, with end-to-end TEM sample preparation.</p>
-</details>
-<details>
-<summary>Undergraduate Researcher, Atoms to Bits Lab</summary>
+<p>Ceramic microstructure research, TEM work and yield strength modeling.</p>
+<h3>Undergraduate Researcher, Atoms to Bits Lab</h3>
 <p class="tools">UCLA, August 2026 to present</p>
-<p>Building a Quantum ESPRESSO pipeline to study chiral silicides (RuSi, CoSi, IrSi), including spin-orbit coupling.</p>
-<p>Automating calculations and analysis in Python and Bash, from inputs to phase diagrams, band structures and density of states.</p>
-</details>
-<details>
-<summary>Research Intern, DEVCOM Army Research Laboratory</summary>
-<p class="tools">California, June to September 2026</p>
-<p>Trained in TEM operation, column alignment, imaging and sample preparation across Ag, Pt and W.</p>
-</details>
-<details>
-<summary>Materials Engineer, Spacecraft Thermal Management Systems</summary>
+<p>Computational study of chiral silicides.</p>
+<h3>Research Intern, DEVCOM Army Research Laboratory</h3>
+<p class="tools">June to September 2026</p>
+<p>TEM training, imaging and sample preparation.</p>
+<h3>Materials Engineer, Spacecraft Thermal Management Systems</h3>
 <p class="tools">UC Irvine, September 2025 to June 2026</p>
-<p>Synthesized 60+ NiOₓ and WOₓ thin films for spacecraft electrochromic devices and analyzed them to optimize variable emissivity.</p>
-</details>
-<h2>Skills</h2>
-<details open>
-<summary>Characterization and synthesis</summary>
-<p class="tools">Lab</p>
-<p>TEM, TEM sample preparation, optical microscopy, electrodeposition, cyclic voltammetry, annealing.</p>
+<p>Electrochromic thin films for spacecraft.</p>
+<h3>Leadership</h3>
+<p>SkillsUSA California Region 5 Vice President (2024 to 2025). Eagle Scout.</p>
+</section>
+
+<section id="projects"><h2>Projects</h2>
+<details>
+<summary>TEM characterization and sample preparation</summary>
+<p>Preparing electron-transparent samples and imaging them, spanning metals (Ag, Pt, W) and ceramics (high-entropy zirconates, YSZ, Al₂O₃, CeO₂).</p>
+<p class="tools">TEM, dimple grinding, ultrasonic disk cutting, low-speed sawing, drop-casting</p>
 </details>
 <details>
-<summary>Computation and programming</summary>
-<p class="tools">Software</p>
-<p>DFT, Quantum ESPRESSO, NEB, ASE, VESTA, Python, MATLAB, Bash, SLURM, Java, JavaScript.</p>
+<summary>Electrochromic thin films for spacecraft</summary>
+<p>My study looked at how open circuit potential affects the quality of tungsten oxide films. In the lab, I synthesized 60+ NiOₓ and WOₓ thin films and analyzed them to optimize variable emissivity for nanosatellite systems.</p>
+<p class="tools">Electrodeposition, annealing, optical microscopy</p>
+<figure><a href="stms-setup.jpg"><img src="stms-setup.jpg" alt="Electrodeposition setup" loading="lazy"></a><figcaption>Electrodeposition setup</figcaption></figure>
+<figure><a href="tx2627-slide.jpg"><img src="tx2627-slide.jpg" alt="Control slide TX-2627" loading="lazy"></a><figcaption>Control slide TX-2627</figcaption></figure>
+<figure><a href="tx2627-ocp.jpg"><img src="tx2627-ocp.jpg" alt="TX-2627 open circuit potential: steady stabilization" loading="lazy"></a><figcaption>TX-2627 open circuit potential: steady stabilization</figcaption></figure>
+<figure><a href="tx2627-cve.jpg"><img src="tx2627-cve.jpg" alt="TX-2627 deposition" loading="lazy"></a><figcaption>TX-2627 deposition</figcaption></figure>
+<figure><a href="tx2636-slide.jpg"><img src="tx2636-slide.jpg" alt="TX-2636: film faded to clear" loading="lazy"></a><figcaption>TX-2636: film faded to clear</figcaption></figure>
+<figure><a href="tx2636-ocp.jpg"><img src="tx2636-ocp.jpg" alt="TX-2636: steep upward drift" loading="lazy"></a><figcaption>TX-2636: steep upward drift</figcaption></figure>
+<figure><a href="tx2638-slide.jpg"><img src="tx2638-slide.jpg" alt="TX-2638: partial coverage" loading="lazy"></a><figcaption>TX-2638: partial coverage</figcaption></figure>
+<figure><a href="tx2638-ocp.jpg"><img src="tx2638-ocp.jpg" alt="TX-2638: declining potential" loading="lazy"></a><figcaption>TX-2638: declining potential</figcaption></figure>
 </details>
 <details>
-<summary>Design and visualization</summary>
-<p class="tools">Software</p>
-<p>Fusion 360, Onshape, Cinema 4D, Illustrator, Photoshop, publication figures.</p>
+<summary>Chiral silicides with DFT</summary>
+<p>Studying RuSi, CoSi and IrSi, including spin-orbit coupling, with automated workflows for phase diagrams, band structures and density of states.</p>
+<p class="tools">Quantum ESPRESSO, ASE, Python, VESTA</p>
+<figure><a href="rusi-structure.jpg"><img src="rusi-structure.jpg" alt="RuSi crystal structure (VESTA)" loading="lazy"></a><figcaption>RuSi crystal structure (VESTA)</figcaption></figure>
+<figure><a href="rusi-charge.jpg"><img src="rusi-charge.jpg" alt="RuSi charge density isosurface (VESTA)" loading="lazy"></a><figcaption>RuSi charge density isosurface (VESTA)</figcaption></figure>
+<figure><a href="rusi-hull.jpg"><img src="rusi-hull.jpg" alt="Ru–Si convex hull. Source: Materials Project (CC BY 4.0)" loading="lazy"></a><figcaption>Ru–Si convex hull. Source: Materials Project (CC BY 4.0)</figcaption></figure>
+<figure><a href="rusi-bands.jpg"><img src="rusi-bands.jpg" alt="Band structure of P2₁3 RuSi" loading="lazy"></a><figcaption>Band structure of P2₁3 RuSi</figcaption></figure>
+<figure><a href="rusi-dos.jpg"><img src="rusi-dos.jpg" alt="Total and partial density of states" loading="lazy"></a><figcaption>Total and partial density of states</figcaption></figure>
 </details>
-<h2 id="about">About</h2>
-<p>B.S. Materials Science and Engineering, UC Irvine, expected June 2029. I combine materials research with design and visualization.</p>
-<h2>Leadership</h2>
-<p>SkillsUSA California Region 5 Vice President (2024 to 2025), leading the state delegation at the national conference. Eagle Scout.</p>
-<h2 id="contact">Contact</h2>
+<details>
+<summary>Custom CAD upgrades for in-situ TEM</summary>
+<p>Redesigning a single-tilt holder clamp and adapting a Hysitron PI 95 PicoIndenter tip for single-tilt holder use.</p>
+<p class="tools">Fusion 360, Onshape</p>
+<figure><model-viewer src="plate.glb" alt="Sample plate for Hysitron use on a single-tilt holder" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Sample plate for Hysitron use on a single-tilt holder. Drag to rotate, scroll to zoom.</figcaption></figure>
+<figure><model-viewer src="clamp.glb" alt="Clamp for wedge-polished samples" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Clamp for wedge-polished samples. Drag to rotate, scroll to zoom.</figcaption></figure>
+</details>
+<details>
+<summary>UROP: precipitate–dislocation modeling (ongoing)</summary>
+<p>Calculating activation energy barriers to support an Arrhenius-hazard yield strength model. Funded by a UCI UROP Fellowship and grant.</p>
+<p class="tools">Climbing-image NEB, DFT, HPC3</p>
+<figure><a href="neb-ag.jpg"><img src="neb-ag.jpg" alt="Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)" loading="lazy"></a><figcaption>Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)</figcaption></figure>
+<figure><a href="neb-fcc.jpg"><img src="neb-fcc.jpg" alt="Proof of concept: Ag, Cu and Al vacancy barriers (EMT)" loading="lazy"></a><figcaption>Proof of concept: Ag, Cu and Al vacancy barriers (EMT)</figcaption></figure>
+</details>
+</section>
+
+<section id="contact"><h2>Contact</h2>
 <p><a href="mailto:sameka@uci.edu">sameka@uci.edu</a> or <a href="https://www.linkedin.com/in/shanmukhmeka">LinkedIn</a>.</p>
+</section>
 </main>
 <footer></footer>
 </div>
+<script>
+document.documentElement.classList.add('js');
+function show(){
+  const id=document.querySelector('section'+(/^#[a-z]+$/.test(location.hash)?location.hash:'#home'))?location.hash.slice(1)||'home':'home';
+  document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e.id===id));
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+</script>
+<script>
+document.getElementById('theme').onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}
+};
+</script>
 </body>
 </html>
