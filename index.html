@@ -8,123 +8,88 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfbfa;--card:#fff;--ink:#2f2e2b;--mute:#73716b;--line:#e8e6e1;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191918;--card:#212120;--ink:#ececea;--mute:#a19f99;--line:#343431;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#191918;--card:#212120;--ink:#ececea;--mute:#a19f99;--line:#343431;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:1rem/1.65 "DM Sans",Helvetica,sans-serif}
-.wrap{max-width:44rem;margin:auto;padding:0 1.25rem}
+.wrap{max-width:64rem;margin:auto;padding:0 1.5rem 4rem}
 a{color:inherit;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-nav{display:flex;justify-content:flex-end;gap:1.5rem;padding:1.25rem 0;font-size:.9rem;color:var(--mute)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.5rem;padding:1.25rem 0;color:var(--mute);font-size:.95rem}
 nav a{text-decoration:none}
-header{text-align:center;padding:5rem 0 4rem}
 h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.15}
 h1{font-size:clamp(2.6rem,8vw,4rem)}
-header p{color:var(--mute);font-size:1.1rem;max-width:32rem;margin:1rem auto 2rem}
-.btn{display:inline-block;padding:.6rem 1.25rem;margin:.25rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.95rem;font-weight:500;background:var(--card)}
-.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-h2{font-size:1.8rem;margin:3rem 0 1rem}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem}
-summary{cursor:pointer;padding:1.1rem 1.25rem;font-weight:600}
-details p{padding:0 1.25rem 1rem}
-details .tools{color:var(--mute);font-size:.9rem}
-footer{padding:3rem 0}
-.photo{width:10rem;height:10rem;border-radius:50%;object-fit:cover;margin-bottom:1.5rem;border:1px solid var(--line)}
-nav{justify-content:center;flex-wrap:wrap}
-nav a[aria-current]{color:var(--ink);text-decoration:underline}
-h3{font-size:1rem;margin-top:1.25rem}
+h2{font-size:2.4rem;margin:2rem 0}
+h3{font-size:1.05rem;line-height:1.4;margin-bottom:.5rem}
+.muted,figcaption{color:var(--mute);font-size:.9rem}
 .js section{display:none}.js section.on{display:block}
-figure{margin:0 1.25rem 1.25rem}figure img{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}figcaption{color:var(--mute);font-size:.85rem;margin-top:.35rem}
+header{text-align:center;padding:4rem 0}header p{color:var(--mute);max-width:32rem;margin:1rem auto 2rem}
+.photo{width:11rem;height:11rem;border-radius:50%;object-fit:cover;margin-bottom:1.5rem}
+.btn{display:inline-block;padding:.6rem 1.25rem;margin:.25rem;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.btn.main{background:var(--ink);color:var(--bg)}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;text-decoration:none}
+.about{display:grid;grid-template-columns:3fr 2fr;gap:2rem;align-items:start}
+.bio{font-size:1.25rem}
+dl div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}dl div:last-child{border:0}
+dt{color:var(--mute)}dd{text-align:right}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:2rem}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.chips li{border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.85rem}
+.job{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;margin-bottom:1rem}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track>*{flex:0 0 min(24rem,85%);scroll-snap-align:start}
+.one .track>*{flex-basis:100%}
+.arrows{display:flex;justify-content:center;gap:.75rem;margin-top:1rem}
+.arrows button,#theme{color:inherit;cursor:pointer;background:none}
+.arrows button{width:2.5rem;height:2.5rem;border:1px solid var(--line);border-radius:50%}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;border-radius:8px;background:var(--bg);overflow:hidden;margin-bottom:1rem}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.num{font:5rem Newsreader,serif;color:var(--mute)}
+.picks{list-style:none;padding:0;margin-top:2rem;columns:2 18rem}.picks li{padding:.3rem 0}
+.split{display:grid;grid-template-columns:2fr 3fr;gap:3rem;align-items:start}.split>*{min-width:0}.split.solo{grid-template-columns:minmax(0,42rem)}
+.info p{margin-bottom:1rem}.info h3{margin-top:2rem}
+figure img{display:block;width:100%;height:24rem;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+figure{margin-bottom:1rem}figcaption{margin-top:.5rem;text-align:center}
 model-viewer{width:100%;height:22rem;background:transparent;--poster-color:transparent}
-#theme{background:none;border:0;color:inherit;cursor:pointer;padding:0;display:flex}
+.pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem}
+#theme{border:0;padding:0;display:flex}
 #theme svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .moon,:root[data-theme=dark] .sun{display:none}:root[data-theme=dark] .moon{display:block}
-nav{align-items:center}
-.menu{position:relative;background:none;border:0;margin:0}
-.menu summary{padding:0;font-weight:400}
-.menu div{position:absolute;z-index:5;top:2rem;left:50%;transform:translateX(-50%);width:18rem;max-width:80vw;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem}
-.menu div a{display:block;padding:.5rem .75rem}
-.job,.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;text-decoration:none}
-.job h3{margin:0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.tile{margin:0}.tile span{display:block;color:var(--mute);font-size:.9rem;margin-top:.5rem}
-.wrap{max-width:64rem}section:not([id^=p-]):not(#projects){max-width:42rem;margin:auto}
-.split{display:grid;grid-template-columns:2fr 3fr;gap:3rem;align-items:start}.split.solo{grid-template-columns:1fr;max-width:42rem}
-.info p{margin-bottom:1rem}
-.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.chips li{border:1px solid var(--line);border-radius:999px;padding:.15rem .75rem;font-size:.85rem}
-.split figure{margin:0 0 2rem}
-@media (max-width:44rem){.split{grid-template-columns:1fr;gap:1rem}}
+@media (max-width:48rem){.about,.split,.job{grid-template-columns:1fr;gap:1rem}}
+.me{display:block;width:100%;height:22rem;object-fit:cover;object-position:50% 70%;border-radius:14px;margin-top:1.5rem}
+figure img{background:var(--card)}
 </style>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
-<div class="wrap">
-<nav><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><details class="menu"><summary>Projects</summary><div><a href="#projects">All projects</a><a href="#p-tem">TEM characterization and sample preparation</a><a href="#p-films">Electrochromic thin films for spacecraft</a><a href="#p-silicides">Chiral silicides with DFT</a><a href="#p-cad">Custom CAD upgrades for in-situ TEM</a><a href="#p-urop">UROP: precipitate–dislocation modeling (ongoing)</a></div></details><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.500 4 8.5 8.5 0 1020 14.500z"/></svg></button></nav>
-<main>
+<div class="wrap"><nav><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.500 4 8.5 8.5 0 1020 14.500z"/></svg></button></nav><main>
 <section id="home"><header>
 <img class="photo" src="photo.jpg" alt="Shanmukh Meka" onerror="this.remove()">
 <h1>Shanmukh Meka</h1>
 <p>Materials engineering undergraduate at UC Irvine, focused on extreme-environment materials, characterization and microscopy.</p>
 <a class="btn main" href="#projects">See my projects</a><a class="btn" href="resume.pdf">Resume</a>
 </header></section>
-
-<section id="about"><h2>About me</h2>
-<p>I’m a Materials Science and Engineering student at UC Irvine (B.S. expected June 2029). I like understanding how materials hold up in extreme environments, using both microscopes and simulations. I also enjoy design and 3D work, which helps me build lab hardware and explain ideas visually.</p>
-<h3>Skills</h3>
-<p><b>Lab:</b> TEM and sample preparation, optical microscopy, electrodeposition, cyclic voltammetry, annealing.</p>
-<p><b>Computation:</b> DFT, Quantum ESPRESSO, NEB, ASE, VESTA, Python, MATLAB, Bash, SLURM, Java, JavaScript.</p>
-<p><b>Design:</b> Fusion 360, Onshape, Cinema 4D, Illustrator, Photoshop.</p>
-</section>
-
-<section id="experience"><h2>Experience</h2>
-<article class="job"><h3>Undergraduate Researcher and UROP Fellow, Dillon Group</h3><p class="tools">UC Irvine, April 2026 to present</p><p>Ceramic microstructure research, TEM work and yield strength modeling.</p></article>
-<article class="job"><h3>Undergraduate Researcher, Atoms to Bits Lab</h3><p class="tools">UCLA, August 2026 to present</p><p>Computational study of chiral silicides.</p></article>
-<article class="job"><h3>Research Intern, DEVCOM Army Research Laboratory</h3><p class="tools">June to September 2026</p><p>TEM training, imaging and sample preparation.</p></article>
-<article class="job"><h3>Materials Engineer, Spacecraft Thermal Management Systems</h3><p class="tools">UC Irvine, September 2025 to June 2026</p><p>Electrochromic thin films for spacecraft.</p></article>
-<h3>Leadership</h3>
-<p>SkillsUSA California Region 5 Vice President (2024 to 2025). Eagle Scout.</p>
-</section>
-
-<section id="projects"><h2>Projects</h2>
-<div class="tiles"><a class="tile" href="#p-tem"><b>TEM characterization and sample preparation</b><span>TEM, dimple grinding, ultrasonic disk cutting, low-speed sawing, drop-casting</span></a>
-<a class="tile" href="#p-films"><b>Electrochromic thin films for spacecraft</b><span>Electrodeposition, annealing, optical microscopy</span></a>
-<a class="tile" href="#p-silicides"><b>Chiral silicides with DFT</b><span>Quantum ESPRESSO, ASE, Python, VESTA</span></a>
-<a class="tile" href="#p-cad"><b>Custom CAD upgrades for in-situ TEM</b><span>Fusion 360, Onshape</span></a>
-<a class="tile" href="#p-urop"><b>UROP: precipitate–dislocation modeling (ongoing)</b><span>Climbing-image NEB, DFT, HPC3</span></a>
-</div></section>
-<section id="p-tem"><p><a href="#projects">Back to all projects</a></p><h2>TEM characterization and sample preparation</h2>
-<div class="split solo"><div class="info">
+<section id="about"><h2>About me</h2><div class="about"><p class="bio">I’m a materials science student who likes understanding how materials hold up in extreme environments, using both microscopes and simulations. I also enjoy design and 3D work, which helps me build lab hardware and explain ideas visually.<img class="me" src="about-lab.jpg" alt="Shanmukh working at a lab bench"></p><dl class="card"><div><dt>Degree</dt><dd>B.S. Materials Science and Engineering, June 2029</dd></div><div><dt>School</dt><dd>UC Irvine</dd></div><div><dt>Standing</dt><dd>Senior</dd></div><div><dt>Units</dt><dd>187.5 (as of December 2026)</dd></div><div><dt>Citizenship</dt><dd>U.S. citizen</dd></div></dl></div><div class="three"><div class="card"><h3>Lab</h3><ul class="chips"><li>TEM</li><li>Sample preparation</li><li>Optical microscopy</li><li>Electrodeposition</li><li>Cyclic voltammetry</li><li>Annealing</li></ul></div><div class="card"><h3>Computation</h3><ul class="chips"><li>DFT</li><li>Quantum ESPRESSO</li><li>NEB</li><li>ASE</li><li>VESTA</li><li>Python</li><li>MATLAB</li><li>Bash</li><li>SLURM</li><li>Java</li><li>JavaScript</li></ul></div><div class="card"><h3>Design</h3><ul class="chips"><li>Fusion 360</li><li>Onshape</li><li>Cinema 4D</li><li>Illustrator</li><li>Photoshop</li></ul></div></div></section>
+<section id="experience"><h2>Experience</h2><article class="card job"><p class="muted">April 2026 to present<br>UC Irvine</p><div><h3>Undergraduate Researcher and UROP Fellow, Dillon Group</h3><p>Ceramic microstructure research, TEM work and yield strength modeling.</p></div></article><article class="card job"><p class="muted">August 2026 to present<br>UCLA</p><div><h3>Undergraduate Researcher, Atoms to Bits Lab</h3><p>Computational study of chiral silicides.</p></div></article><article class="card job"><p class="muted">June to September 2026<br>California</p><div><h3>Research Intern, DEVCOM Army Research Laboratory</h3><p>TEM training, imaging and sample preparation.</p></div></article><article class="card job"><p class="muted">September 2025 to June 2026<br>UC Irvine</p><div><h3>Materials Engineer, Spacecraft Thermal Management Systems</h3><p>Electrochromic thin films for spacecraft.</p></div></article><h2>Leadership</h2><div class="car "><div class="track"><article class="card slide"><p class="muted">SkillsUSA California Region 5 Vice President, 2024 to 2025</p><h3>National delegation lead</h3><p>Led the California delegation at the National Leadership & Skills Conference, coordinating 70+ voting delegates.</p></article><article class="card slide"><p class="muted">SkillsUSA California, 2024 to 2025</p><h3>State conference co-host</h3><p>Co-planned and hosted a 4-day conference with 7,000+ attendees and gave 5 talks on career technical education.</p></article><article class="card slide"><p class="muted">Scouting</p><h3>Eagle Scout</h3><p>Earned the rank of Eagle Scout.</p></article></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div></section>
+<section id="projects"><h2>Projects</h2><div class="car "><div class="track"><a class="card slide" href="#p-tem"><div class="thumb"><img src="tem-scope.jpg" alt="" loading="lazy"></div><p class="muted">Project 1</p><h3>TEM Sample Prep & Imaging</h3></a><a class="card slide" href="#p-films"><div class="thumb"><img src="stms-setup.jpg" alt="" loading="lazy"></div><p class="muted">Project 2</p><h3>Electrochromic Coatings for Nanosatellites</h3></a><a class="card slide" href="#p-silicides"><div class="thumb"><img src="rusi-structure.jpg" alt="" loading="lazy"></div><p class="muted">Project 3</p><h3>DFT Modeling of Chiral Silicides</h3></a><a class="card slide" href="#p-cad"><div class="thumb"><span class="num">4</span></div><p class="muted">Project 4</p><h3>TEM Holder & Stage Redesign</h3></a><a class="card slide" href="#p-urop"><div class="thumb"><img src="neb-fcc.jpg" alt="" loading="lazy"></div><p class="muted">Project 5</p><h3>Precipitate–Dislocation Modeling</h3></a></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div></section>
+<section id="p-tem"><a href="#projects">All projects</a><h2>Project 1: TEM Sample Prep & Imaging</h2><div class="split"><div class="info">
 <p>Preparing electron-transparent samples and imaging them, spanning metals (Ag, Pt, W) and ceramics (high-entropy zirconates, YSZ, Al₂O₃, CeO₂).</p>
 
-<h3>Tools and methods</h3><ul class="chips"><li>TEM</li><li>dimple grinding</li><li>ultrasonic disk cutting</li><li>low-speed sawing</li><li>drop-casting</li></ul></div></div></section>
-<section id="p-films"><p><a href="#projects">Back to all projects</a></p><h2>Electrochromic thin films for spacecraft</h2>
-<div class="split"><div class="info">
+<h3>Tools and methods</h3><ul class="chips"><li>TEM</li><li>dimple grinding</li><li>ultrasonic disk cutting</li><li>low-speed sawing</li><li>drop-casting</li></ul></div><div class="media"><div class="car one"><div class="track"><figure><a href="tem-scope.jpg"><img src="tem-scope.jpg" alt="JEOL JEM-2100 TEM in the Dillon lab" loading="lazy"></a><figcaption>JEOL JEM-2100 TEM in the Dillon lab</figcaption></figure><figure><a href="tem-dropcast.jpg"><img src="tem-dropcast.jpg" alt="Drop-casting setup" loading="lazy"></a><figcaption>Drop-casting setup</figcaption></figure><figure><a href="tem-cutter.jpg"><img src="tem-cutter.jpg" alt="Sample work at the ultrasonic disk cutter" loading="lazy"></a><figcaption>Sample work at the ultrasonic disk cutter</figcaption></figure><figure><a href="tem-dimple-w.jpg"><img src="tem-dimple-w.jpg" alt="Tungsten sample on the dimple grinder" loading="lazy"></a><figcaption>Tungsten sample on the dimple grinder</figcaption></figure><figure><a href="tem-dimple-al.jpg"><img src="tem-dimple-al.jpg" alt="An alumina trial that went poorly: chipped on the dimple grinder" loading="lazy"></a><figcaption>An alumina trial that went poorly: chipped on the dimple grinder</figcaption></figure><figure><a href="tem-alumina.jpg"><img src="tem-alumina.jpg" alt="Alumina disks" loading="lazy"></a><figcaption>Alumina disks</figcaption></figure><figure><a href="tem-disk.jpg"><img src="tem-disk.jpg" alt="Thinned disk with a central perforation" loading="lazy"></a><figcaption>Thinned disk with a central perforation</figcaption></figure><figure><a href="tem-box.jpg"><img src="tem-box.jpg" alt="3 mm disks in a storage box" loading="lazy"></a><figcaption>3 mm disks in a storage box</figcaption></figure><figure><a href="tem-wire.jpg"><img src="tem-wire.jpg" alt="Wedge-polished Pt wire samples" loading="lazy"></a><figcaption>Wedge-polished Pt wire samples</figcaption></figure></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div></div></div><div class="pager"><a href="#p-urop">← Project 5</a><a href="#p-films">Project 2 →</a></div></section>
+<section id="p-films"><a href="#projects">All projects</a><h2>Project 2: Electrochromic Coatings for Nanosatellites</h2><div class="split"><div class="info">
 <p>My study looked at how open circuit potential affects the quality of tungsten oxide films. In the lab, I synthesized 60+ NiOₓ and WOₓ thin films and analyzed them to optimize variable emissivity for nanosatellite systems.</p>
 
-<h3>Tools and methods</h3><ul class="chips"><li>Electrodeposition</li><li>annealing</li><li>optical microscopy</li></ul></div><div><figure><a href="stms-setup.jpg"><img src="stms-setup.jpg" alt="Electrodeposition setup" loading="lazy"></a><figcaption>Electrodeposition setup</figcaption></figure><figure><a href="tx2627-slide.jpg"><img src="tx2627-slide.jpg" alt="Control slide TX-2627" loading="lazy"></a><figcaption>Control slide TX-2627</figcaption></figure><figure><a href="tx2627-ocp.jpg"><img src="tx2627-ocp.jpg" alt="TX-2627 open circuit potential: steady stabilization" loading="lazy"></a><figcaption>TX-2627 open circuit potential: steady stabilization</figcaption></figure><figure><a href="tx2627-cve.jpg"><img src="tx2627-cve.jpg" alt="TX-2627 deposition" loading="lazy"></a><figcaption>TX-2627 deposition</figcaption></figure><figure><a href="tx2636-slide.jpg"><img src="tx2636-slide.jpg" alt="TX-2636: film faded to clear" loading="lazy"></a><figcaption>TX-2636: film faded to clear</figcaption></figure><figure><a href="tx2636-ocp.jpg"><img src="tx2636-ocp.jpg" alt="TX-2636: steep upward drift" loading="lazy"></a><figcaption>TX-2636: steep upward drift</figcaption></figure><figure><a href="tx2638-slide.jpg"><img src="tx2638-slide.jpg" alt="TX-2638: partial coverage" loading="lazy"></a><figcaption>TX-2638: partial coverage</figcaption></figure><figure><a href="tx2638-ocp.jpg"><img src="tx2638-ocp.jpg" alt="TX-2638: declining potential" loading="lazy"></a><figcaption>TX-2638: declining potential</figcaption></figure></div></div></section>
-<section id="p-silicides"><p><a href="#projects">Back to all projects</a></p><h2>Chiral silicides with DFT</h2>
-<div class="split"><div class="info">
+<h3>Tools and methods</h3><ul class="chips"><li>Electrodeposition</li><li>annealing</li><li>optical microscopy</li></ul></div><div class="media"><div class="car one"><div class="track"><figure><a href="stms-setup.jpg"><img src="stms-setup.jpg" alt="Electrodeposition setup" loading="lazy"></a><figcaption>Electrodeposition setup</figcaption></figure><figure><a href="tx2627-slide.jpg"><img src="tx2627-slide.jpg" alt="Control slide TX-2627" loading="lazy"></a><figcaption>Control slide TX-2627</figcaption></figure><figure><a href="tx2627-ocp.jpg"><img src="tx2627-ocp.jpg" alt="TX-2627 open circuit potential: steady stabilization" loading="lazy"></a><figcaption>TX-2627 open circuit potential: steady stabilization</figcaption></figure><figure><a href="tx2627-cve.jpg"><img src="tx2627-cve.jpg" alt="TX-2627 deposition" loading="lazy"></a><figcaption>TX-2627 deposition</figcaption></figure><figure><a href="tx2636-slide.jpg"><img src="tx2636-slide.jpg" alt="TX-2636: film faded to clear" loading="lazy"></a><figcaption>TX-2636: film faded to clear</figcaption></figure><figure><a href="tx2636-ocp.jpg"><img src="tx2636-ocp.jpg" alt="TX-2636: steep upward drift" loading="lazy"></a><figcaption>TX-2636: steep upward drift</figcaption></figure><figure><a href="tx2638-slide.jpg"><img src="tx2638-slide.jpg" alt="TX-2638: partial coverage" loading="lazy"></a><figcaption>TX-2638: partial coverage</figcaption></figure><figure><a href="tx2638-ocp.jpg"><img src="tx2638-ocp.jpg" alt="TX-2638: declining potential" loading="lazy"></a><figcaption>TX-2638: declining potential</figcaption></figure></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div></div></div><div class="pager"><a href="#p-tem">← Project 1</a><a href="#p-silicides">Project 3 →</a></div></section>
+<section id="p-silicides"><a href="#projects">All projects</a><h2>Project 3: DFT Modeling of Chiral Silicides</h2><div class="split"><div class="info">
 <p>Studying RuSi, CoSi and IrSi, including spin-orbit coupling, with automated workflows for phase diagrams, band structures and density of states.</p>
 
-<h3>Tools and methods</h3><ul class="chips"><li>Quantum ESPRESSO</li><li>ASE</li><li>Python</li><li>VESTA</li></ul></div><div><figure><a href="rusi-structure.jpg"><img src="rusi-structure.jpg" alt="RuSi crystal structure (VESTA)" loading="lazy"></a><figcaption>RuSi crystal structure (VESTA)</figcaption></figure><figure><a href="rusi-charge.jpg"><img src="rusi-charge.jpg" alt="RuSi charge density isosurface (VESTA)" loading="lazy"></a><figcaption>RuSi charge density isosurface (VESTA)</figcaption></figure><figure><a href="rusi-hull.jpg"><img src="rusi-hull.jpg" alt="Ru–Si convex hull. Source: Materials Project (CC BY 4.0)" loading="lazy"></a><figcaption>Ru–Si convex hull. Source: Materials Project (CC BY 4.0)</figcaption></figure><figure><a href="rusi-bands.jpg"><img src="rusi-bands.jpg" alt="Band structure of P2₁3 RuSi" loading="lazy"></a><figcaption>Band structure of P2₁3 RuSi</figcaption></figure><figure><a href="rusi-dos.jpg"><img src="rusi-dos.jpg" alt="Total and partial density of states" loading="lazy"></a><figcaption>Total and partial density of states</figcaption></figure></div></div></section>
-<section id="p-cad"><p><a href="#projects">Back to all projects</a></p><h2>Custom CAD upgrades for in-situ TEM</h2>
-<div class="split"><div class="info">
+<h3>Tools and methods</h3><ul class="chips"><li>Quantum ESPRESSO</li><li>ASE</li><li>Python</li><li>VESTA</li></ul></div><div class="media"><div class="car one"><div class="track"><figure><a href="rusi-structure.jpg"><img src="rusi-structure.jpg" alt="RuSi crystal structure (VESTA)" loading="lazy"></a><figcaption>RuSi crystal structure (VESTA)</figcaption></figure><figure><a href="rusi-charge.jpg"><img src="rusi-charge.jpg" alt="RuSi charge density isosurface (VESTA)" loading="lazy"></a><figcaption>RuSi charge density isosurface (VESTA)</figcaption></figure><figure><a href="rusi-hull.jpg"><img src="rusi-hull.jpg" alt="Ru–Si convex hull. Source: Materials Project (CC BY 4.0)" loading="lazy"></a><figcaption>Ru–Si convex hull. Source: Materials Project (CC BY 4.0)</figcaption></figure><figure><a href="rusi-bands.jpg"><img src="rusi-bands.jpg" alt="Band structure of P2₁3 RuSi" loading="lazy"></a><figcaption>Band structure of P2₁3 RuSi</figcaption></figure><figure><a href="rusi-dos.jpg"><img src="rusi-dos.jpg" alt="Total and partial density of states" loading="lazy"></a><figcaption>Total and partial density of states</figcaption></figure></div><div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div></div></div></div><div class="pager"><a href="#p-films">← Project 2</a><a href="#p-cad">Project 4 →</a></div></section>
+<section id="p-cad"><a href="#projects">All projects</a><h2>Project 4: TEM Holder & Stage Redesign</h2><div class="split"><div class="info">
 <p>Redesigning a single-tilt holder clamp and adapting a Hysitron PI 95 PicoIndenter tip for single-tilt holder use.</p>
 
-<h3>Tools and methods</h3><ul class="chips"><li>Fusion 360</li><li>Onshape</li></ul></div><div><figure><model-viewer src="plate.glb" alt="Sample plate for Hysitron use on a single-tilt holder" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Sample plate for Hysitron use on a single-tilt holder. Drag to rotate, scroll to zoom.</figcaption></figure><figure><model-viewer src="clamp.glb" alt="Clamp for wedge-polished samples" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Clamp for wedge-polished samples. Drag to rotate, scroll to zoom.</figcaption></figure></div></div></section>
-<section id="p-urop"><p><a href="#projects">Back to all projects</a></p><h2>UROP: precipitate–dislocation modeling (ongoing)</h2>
-<div class="split"><div class="info">
-<p>Calculating activation energy barriers to support an Arrhenius-hazard yield strength model. Funded by a UCI UROP Fellowship and grant.</p>
-
-<h3>Tools and methods</h3><ul class="chips"><li>Climbing-image NEB</li><li>DFT</li><li>HPC3</li></ul></div><div><figure><a href="neb-ag.jpg"><img src="neb-ag.jpg" alt="Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)" loading="lazy"></a><figcaption>Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)</figcaption></figure><figure><a href="neb-fcc.jpg"><img src="neb-fcc.jpg" alt="Proof of concept: Ag, Cu and Al vacancy barriers (EMT)" loading="lazy"></a><figcaption>Proof of concept: Ag, Cu and Al vacancy barriers (EMT)</figcaption></figure></div></div></section>
-<section id="contact"><h2>Contact</h2>
-<p><a href="mailto:sameka@uci.edu">sameka@uci.edu</a> or <a href="https://www.linkedin.com/in/shanmukhmeka">LinkedIn</a>.</p>
-</section>
-</main>
-<footer></footer>
-</div>
+<h3>Tools and methods</h3><ul class="chips"><li>Fusion 360</li><li>Onshape</li></ul></div><div class="media"><figure><model-viewer src="plate.glb" alt="Sample plate for Hysitron use on a single-tilt holder" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Sample plate for Hysitron use on a single-tilt holder. Drag to rotate, scroll to zoom.</figcaption></figure><figure><model-viewer src="clamp.glb" alt="Clamp for wedge-polished samples" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer><figcaption>Clamp for wedge-polished samples. Drag to rotate, scroll to zoom.</figcaption></figure></div></div><div class="pager"><a href="#p-silicides">← Project 3</a><a href="#p-urop">Project 5 →</a></div></section>
+<section id="p-urop"><a href="#projects">All projects</a><h2>Project 5: Precipitate–Dislocation Modeling</h2><div class="split"><div class="info"><p>Ongoing UROP project: studying how precipitate chemistry and atomic ordering change the activation barriers that dislocations must overcome, to inform an Arrhenius-hazard yield strength model.</p><p>So far I have run proof-of-concept vacancy diffusion barriers. Next, I’ll be learning SLURM and working with UCI’s HPC3 cluster to run Quantum ESPRESSO calculations.</p><p>Funded by a UCI UROP Fellowship and grant.</p><h3>Tools and methods</h3><ul class="chips"><li>Climbing-image NEB</li><li>DFT</li><li>Python</li><li>ASE</li><li>SLURM (upcoming)</li><li>HPC3 (upcoming)</li></ul></div><div class="media"><figure><a href="neb-ag.jpg"><img src="neb-ag.jpg" alt="Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)" loading="lazy"></a><figcaption>Proof of concept: Ag vacancy diffusion barrier (ASE, EMT calculator, not DFT)</figcaption></figure><figure><a href="neb-fcc.jpg"><img src="neb-fcc.jpg" alt="Proof of concept: Ag, Cu and Al vacancy barriers (EMT)" loading="lazy"></a><figcaption>Proof of concept: Ag, Cu and Al vacancy barriers (EMT)</figcaption></figure></div></div><div class="pager"><a href="#p-cad">← Project 4</a><a href="#p-tem">Project 1 →</a></div></section>
+<section id="contact"><h2>Contact</h2><div class="three"><a class="card" href="mailto:sameka@uci.edu"><h3>Email</h3>sameka@uci.edu</a><a class="card" href="https://www.linkedin.com/in/shanmukhmeka"><h3>LinkedIn</h3>in/shanmukhmeka</a><a class="card" href="resume.pdf"><h3>Resume</h3>View PDF</a></div></section>
+</main></div>
 <script>
 const root=document.documentElement;
 root.classList.add('js');
@@ -145,10 +110,15 @@ function show(){
   let id=location.hash.slice(1);
   if(!document.querySelector('section[id="'+id+'"]'))id='home';
   document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e.id===id));
-  document.querySelector('.menu').open=false;
   scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
+</script>
+<script>
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{
+  const t=b.closest('.car').querySelector('.track');
+  t.scrollBy({left:b.dataset.d*(t.firstElementChild.offsetWidth+16),behavior:'smooth'});
+});
 </script>
 </body>
 </html>
